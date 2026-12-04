@@ -1,6 +1,10 @@
+from selenium.common.exceptions import NoAlertPresentException
 from .githubIssues import reportMissingProfile
 from selenium.webdriver.common.by import By
 from datetime import datetime, timezone
+from pyvirtualdisplay import Display
+import chromedriver_autoinstaller
+from selenium import webdriver
 from bs4 import BeautifulSoup
 from zoneinfo import ZoneInfo
 from modules import Internet
@@ -8,11 +12,25 @@ import pandas as pd
 import atexit
 import time
 
-from selenium import webdriver
-import chromedriver_autoinstaller
-from pyvirtualdisplay import Display
-
 driver = None
+
+
+def handleAlert(driver: webdriver.Chrome) -> None:
+    """
+    Handles any unexpected alert that may appear when loading the OP.GG page.
+
+    Args:
+        - driver (webdriver.Chrome): The Selenium WebDriver instance.
+
+    Returns:
+        - None
+    """
+    try:
+        alert = driver.switch_to.alert
+        alert.accept()
+
+    except NoAlertPresentException:
+        pass
 
 
 def getDriver() -> Internet.WebDriver:
@@ -155,6 +173,8 @@ def getHTML(username: str, githubUsername: str) -> BeautifulSoup:
 
     # Wait 5 seconds
     time.sleep(5)
+
+    handleAlert(driver)
 
     elements = driver.find_elements(
         By.XPATH, "//*[contains(text(), 'No search results for')]"
