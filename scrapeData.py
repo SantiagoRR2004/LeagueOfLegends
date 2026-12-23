@@ -3,14 +3,19 @@ import src
 
 if __name__ == "__main__":
 
-    profilesLoL = src.getLoLProfiles()
-    profilesGitHub = src.getGitHubProfiles()
+    profiles = src.getProfileDatabase()
+
     foundNewBattles = False
 
-    for username, githubID in tqdm.tqdm(
-        profilesLoL.items(), desc="Processing profiles"
+    for row in tqdm.tqdm(
+        profiles.itertuples(index=False),
+        desc="Processing profiles",
+        total=len(profiles),
     ):
-        soup = src.getHTML(username, profilesGitHub[str(githubID)])
+
+        username = row.lolUsername + "#" + row.lolTag
+
+        soup = src.getHTML(username, row.githubUsername)
         df = src.getBattlesFromHTML(soup)
 
         if not df.empty:

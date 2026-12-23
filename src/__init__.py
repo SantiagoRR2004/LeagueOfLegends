@@ -1,8 +1,7 @@
 from .files import (
     getWorkWeeks,
     getLoLTimeData,
-    getLoLProfiles,
-    getGitHubProfiles,
+    getProfileDatabase,
     combineData,
 )
 from .markdownFunctions import markdownTable, loadMarkdownParts
