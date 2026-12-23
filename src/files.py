@@ -1,4 +1,5 @@
 import pandas as pd
+import sqlite3
 import json
 import os
 
@@ -123,6 +124,64 @@ def getLoLProfiles() -> dict:
 
 def getGitHubProfiles() -> dict:
     return getProfiles("GitHub")
+
+
+def getProfileDatabase() -> pd.DataFrame:
+    """
+    Reads the profile database from the SQL file and returns it as a pandas DataFrame.
+
+    If it has missing profiles, it adds them from the LoL and GitHub profiles.
+
+    Args:
+        - None
+
+    Returns:
+        - pd.DataFrame: The profile database.
+    """
+    currentDirectory = os.path.dirname(os.path.abspath(__file__))
+
+    sqlPath = os.path.join(os.path.dirname(currentDirectory), "league.sql")
+    dbPath = os.path.join(os.path.dirname(currentDirectory), "league.db")
+
+    # Delete previous database
+    os.remove(dbPath) if os.path.exists(dbPath) else None
+
+    # Generate new database
+    conn = sqlite3.connect(dbPath)
+
+    with open(sqlPath, "r", encoding="utf-8") as f:
+        sqlScript = f.read()
+
+    conn.executescript(sqlScript)
+
+    profiles = pd.read_sql_query("SELECT * FROM profiles", conn)
+    conn.close()
+
+    # Add the new data to the existing DataFrame
+    profilesLoL = getLoLProfiles()
+    profilesGitHub = getGitHubProfiles()
+
+    for username, githubID in profilesLoL.items():
+        lolUsername, lolTag = username.split("#")
+        githubUsername = profilesGitHub[str(githubID)]
+
+        # Check whether a row with all these values exists
+        mask = (
+            (profiles["githubID"] == githubID)
+            & (profiles["lolUsername"] == lolUsername)
+            & (profiles["lolTag"] == lolTag)
+            & (profiles["githubUsername"] == githubUsername)
+        )
+
+        if not mask.any():
+            profiles.loc[len(profiles)] = {
+                "githubID": githubID,
+                "lolUsername": lolUsername,
+                "lolTag": lolTag,
+                "githubUsername": githubUsername,
+            }
+
+    return profiles
 
 
 def combineData(newData: pd.DataFrame, username: str) -> None:
