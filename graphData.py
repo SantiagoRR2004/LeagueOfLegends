@@ -63,7 +63,11 @@ def createUserString(githubID: int, githubUsername: str) -> str:
     # White space that can't be touched by the neighboring urls
     whiteSpace = "<a>&ensp;</a>"
 
-    return f"{profilePicture}{whiteSpace}[{profilesGitHub[githubID]}](https://github.com/{profilesGitHub[githubID]}){whiteSpace}{profilePicture}"
+    githubUsername = profiles[profiles["githubID"] == githubID].iloc[0][
+        "githubUsername"
+    ]
+
+    return f"{profilePicture}{whiteSpace}[{githubUsername}](https://github.com/{githubUsername}){whiteSpace}{profilePicture}"
 
 
 if __name__ == "__main__":
@@ -76,19 +80,18 @@ if __name__ == "__main__":
     graphsPath = os.path.join(currentDirectory, "graphs")
     os.makedirs(graphsPath, exist_ok=True)
 
-    profilesLoL = src.getLoLProfiles()
-    profilesGitHub = {int(k): v for k, v in src.getGitHubProfiles().items()}
+    profiles = src.getProfileDatabase()
     dataframesGitHubTotal = {}
     dataframesGitHubWeekly = {}
     weeksDF = src.getWorkWeeks()
 
     # Create dataframe for GitHub profiles
-    for githubID in profilesGitHub.keys():
+    for githubID in profiles["githubID"].unique():
         dfsLoL = []
 
-        for usernameLoL, githubIDLoL in profilesLoL.items():
-            if githubIDLoL == githubID:
-                dfsLoL.append(src.getLoLTimeData(usernameLoL))
+        for row in profiles[profiles["githubID"] == githubID].itertuples(index=False):
+            usernameLoL = row.lolUsername + "#" + row.lolTag
+            dfsLoL.append(src.getLoLTimeData(usernameLoL))
 
         mergedDf = pd.concat(dfsLoL, ignore_index=True) if dfsLoL else pd.DataFrame()
 
@@ -115,7 +118,10 @@ if __name__ == "__main__":
 
     for githubID, time in totalTime.items():
         totalTimeTable["User"].append(
-            createUserString(githubID, profilesGitHub[githubID])
+            createUserString(
+                githubID,
+                profiles[profiles["githubID"] == githubID].iloc[0]["githubUsername"],
+            )
         )
         totalTimeTable["Time"].append(str(timedelta(seconds=time)))
 
@@ -179,9 +185,15 @@ if __name__ == "__main__":
     # Create a table with the time since the latest match
     totalCleanTimeTable = {"User": [], "Maximum": [], "Current": []}
 
-    for githubID in profilesGitHub.keys():
+    for githubID in profiles["githubID"].unique():
+        githubUsername = profiles[profiles["githubID"] == githubID].iloc[0][
+            "githubUsername"
+        ]
         totalCleanTimeTable["User"].append(
-            createUserString(githubID, profilesGitHub[githubID])
+            createUserString(
+                githubID,
+                githubUsername,
+            )
         )
 
         if dataframesGitHubTotal[githubID].empty:
@@ -194,7 +206,7 @@ if __name__ == "__main__":
 
             if timeSinceLastMatch < 0:
                 print("Current time without playing should not be negative")
-                print(f"Profile: {profilesGitHub[githubID]}")
+                print(f"Profile: {githubUsername}")
                 print(f"Current time: {pd.Timestamp.now()}")
                 print(f"Last match time: {lastMatchTime}")
 
@@ -239,7 +251,7 @@ if __name__ == "__main__":
             df["start"],
             df["time"],
             linestyle="-",
-            label=profilesGitHub[githubID],
+            label=profiles[profiles["githubID"] == githubID].iloc[0]["githubUsername"],
         )
     plt.legend()
     plt.title("Time Spent Playing LoL by Week and Profile")
@@ -257,18 +269,19 @@ if __name__ == "__main__":
     individualMarkdown = ""
     for githubID in profileOrder:
         df = dataframesGitHubWeekly[githubID]
-        individualMarkdown += (
-            f"## {createUserString(githubID, profilesGitHub[githubID])}\n\n"
-        )
+        githubUsername = profiles[profiles["githubID"] == githubID].iloc[0][
+            "githubUsername"
+        ]
+        individualMarkdown += f"## {createUserString(githubID, githubUsername)}\n\n"
 
         plt.figure(figsize=(10, 6))
         plt.plot(
             df["start"],
             df["time"],
             linestyle="-",
-            label=profilesGitHub[githubID],
+            label=githubUsername,
         )
-        plt.title(f"Time Spent Playing LoL by Week for {profilesGitHub[githubID]}")
+        plt.title(f"Time Spent Playing LoL by Week for {githubUsername}")
         plt.xlabel("Week")
         plt.gca().xaxis.set_major_formatter(mdates.DateFormatter("%-d %b"))
         plt.ylabel("Time")
@@ -276,14 +289,15 @@ if __name__ == "__main__":
             FuncFormatter(lambda value, _: str(timedelta(seconds=int(value))))
         )
         plt.savefig(
-            os.path.join(graphsPath, f"{profilesGitHub[githubID]}.png"),
+            os.path.join(
+                graphsPath,
+                f"{githubUsername}.png",
+            ),
             bbox_inches="tight",
         )
         plt.close()
 
-        individualMarkdown += (
-            f"![{profilesGitHub[githubID]}](./{profilesGitHub[githubID]}.png)\n\n"
-        )
+        individualMarkdown += f"![{githubUsername}](./{githubUsername}.png)\n\n"
 
     mainMarkdown.append(individualMarkdown)
 
