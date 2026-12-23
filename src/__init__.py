@@ -2,6 +2,7 @@ from .files import (
     getWorkWeeks,
     getLoLTimeData,
     getProfileDatabase,
+    saveProfileDatabase,
     combineData,
 )
 from .markdownFunctions import markdownTable, loadMarkdownParts
