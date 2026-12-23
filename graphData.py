@@ -204,9 +204,12 @@ if __name__ == "__main__":
                 dataframesGitHubTotal[githubID]["start"]
                 - dataframesGitHubTotal[githubID]["end"].shift()
             ).dt.total_seconds()
+            maximumGap = gaps.max()
+            if pd.isna(maximumGap):
+                maximumGap = 0
 
             totalCleanTimeTable["Maximum"].append(
-                str(timedelta(seconds=int(gaps.max())))
+                str(timedelta(seconds=int(maximumGap)))
             )
 
     # Sort by time since last match in descending order
