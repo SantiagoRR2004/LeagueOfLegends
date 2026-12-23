@@ -184,6 +184,30 @@ def getProfileDatabase() -> pd.DataFrame:
     return profiles
 
 
+def saveProfileDatabase(profiles: pd.DataFrame) -> None:
+    """
+    Saves the profile database to the SQL file.
+
+    Args:
+        - profiles (pd.DataFrame): The profile database to save.
+
+    Returns:
+        - None
+    """
+    currentDirectory = os.path.dirname(os.path.abspath(__file__))
+    dbPath = os.path.join(os.path.dirname(currentDirectory), "league.db")
+    sqlPath = os.path.join(os.path.dirname(currentDirectory), "league.sql")
+
+    conn = sqlite3.connect(dbPath)
+    profiles.to_sql("profiles", conn, if_exists="replace", index=False)
+
+    with open(sqlPath, "w", encoding="utf-8") as f:
+        for line in conn.iterdump():
+            f.write(line + "\n")
+
+    conn.close()
+
+
 def combineData(newData: pd.DataFrame, username: str) -> None:
     """
     Combines the new data with the existing data for the given username.
