@@ -5,7 +5,7 @@ if __name__ == "__main__":
 
     profiles = src.getProfileDatabase()
 
-    foundNewBattles = False
+    newBattles = 0
 
     for row in tqdm.tqdm(
         profiles.itertuples(index=True),
@@ -13,16 +13,8 @@ if __name__ == "__main__":
         total=len(profiles),
     ):
 
-        src.updateGeneralInformation(profiles, row.Index)
+        profiles = src.updateGeneralInformation(profiles, row.Index)
 
-        username = row.lolUsername + "#" + row.lolTag
+        newBattles += src.obtainBattles(profiles.loc[row.Index])
 
-        soup = src.getHTML(username, row.githubUsername)
-        df = src.getBattlesFromHTML(soup)
-
-        if not df.empty:
-            foundNewBattles = True
-
-        src.combineData(df, username)
-
-    assert foundNewBattles, "No new battles were found for any profile."
+    assert newBattles > 0, "No new battles were found for any profile."

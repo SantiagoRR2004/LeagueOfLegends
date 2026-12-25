@@ -11,6 +11,7 @@ from modules import Internet
 import pandas as pd
 import atexit
 import time
+import src
 
 driver = None
 
@@ -137,12 +138,12 @@ def getBattlesFromHTML(soup: BeautifulSoup) -> pd.DataFrame:
             .replace(tzinfo=None)
         )
 
-        rows.append({"start": dt, "time": durationSeconds})
+        rows.append({"start": int(dt.timestamp()), "time": durationSeconds})
 
     df = pd.DataFrame(rows, columns=["start", "time"])
 
-    # Make start a datetime column and time an integer column
-    df["start"] = pd.to_datetime(df["start"])
+    # Make integer columns
+    df["start"] = df["start"].astype(int)
     df["time"] = df["time"].astype(int)
 
     # Sort the DataFrame by start time
@@ -195,3 +196,24 @@ def getHTML(username: str, githubUsername: str) -> BeautifulSoup:
     time.sleep(5)
 
     return BeautifulSoup(driver.page_source, "html.parser")
+
+
+def scrapeBattles(profileRow: pd.Series) -> int:
+    """
+    Scrapes the battles from the OP.GG page for the given profile row and returns the number of new battles found.
+
+    Args:
+        - profileRow (pd.Series): A row from the profiles DataFrame containing the profile information.
+
+    Returns:
+        - int: The number of new battles found for the given profile.
+    """
+    username = profileRow.lolUsername + "#" + profileRow.lolTag
+
+    soup = getHTML(username, profileRow.githubUsername)
+    df = getBattlesFromHTML(soup)
+    nBattles = df.shape[0]
+
+    src.combineData(df, profileRow)
+
+    return nBattles
