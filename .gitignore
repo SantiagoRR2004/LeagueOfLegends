@@ -3,3 +3,6 @@ __pycache__
 
 # The database
 league.db
+
+# The secrets
+.env
