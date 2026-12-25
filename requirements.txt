@@ -4,5 +4,7 @@ beautifulsoup4
 chromedriver-autoinstaller
 matplotlib
 pandas
+python-dotenv
 pyvirtualdisplay
+requests
 tqdm
