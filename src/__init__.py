@@ -7,3 +7,4 @@ from .files import (
 )
 from .markdownFunctions import markdownTable, loadMarkdownParts
 from .scraping import getBattlesFromHTML, getHTML
+from .riotAPI import updateGeneralInformation
