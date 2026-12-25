@@ -46,31 +46,36 @@ def getWorkWeeks() -> pd.DataFrame:
     return df
 
 
-def getLoLTimeData(lolUsername: str) -> pd.DataFrame:
+def getLoLTimeData(userRow: pd.Series) -> pd.DataFrame:
     """
     Reads the LoL time data for the given username
     and checks that it has the expected format.
 
     Args:
-        - lolUsername (str): The LoL username to read the data for.
+        - userRow (pd.Series): A row from the profiles DataFrame containing the profile information.
 
     Returns:
         - pd.DataFrame: The LoL time data for the given username.
     """
     currentDirectory = os.path.dirname(os.path.abspath(__file__))
     dataPath = os.path.join(os.path.dirname(currentDirectory), "data")
-    filePath = os.path.join(dataPath, f"{lolUsername}.csv")
+
+    if not pd.isnull(userRow.puuid):
+        filePath = os.path.join(dataPath, f"{userRow.puuid}.csv")
+    else:
+        lolUsername = userRow.lolUsername + "#" + userRow.lolTag
+        filePath = os.path.join(dataPath, f"{lolUsername}.csv")
 
     if not os.path.exists(filePath):
-        # Return an empty DataFrame with the expected columns
+        # Return an empty DataFrame with the basic columns
         return pd.DataFrame(
             {
-                "start": pd.Series(dtype="datetime64[ns]"),
+                "start": pd.Series(dtype="int64"),
                 "time": pd.Series(dtype="int64"),
             }
         )
 
-    df = pd.read_csv(filePath, parse_dates=["start"])
+    df = pd.read_csv(filePath)
 
     # Check that it has the expected columns
     expectedColumns = {"start", "time"}
@@ -78,7 +83,7 @@ def getLoLTimeData(lolUsername: str) -> pd.DataFrame:
         raise ValueError(f"Expected columns {expectedColumns} not found in {filePath}")
 
     # Make the correct types
-    df["start"] = pd.to_datetime(df["start"])
+    df["start"] = df["start"].astype(int)
     df["time"] = df["time"].astype(int)
 
     return df
@@ -208,22 +213,27 @@ def saveProfileDatabase(profiles: pd.DataFrame) -> None:
     conn.close()
 
 
-def combineData(newData: pd.DataFrame, username: str) -> None:
+def combineData(newData: pd.DataFrame, userRow: pd.Series) -> None:
     """
-    Combines the new data with the existing data for the given username.
+    Combines the new data with the existing data for the given user.
 
     Args:
         - newData (pd.DataFrame): The new data to combine.
-        - username (str): The username to combine the data for.
+        - userRow (pd.Series): A row from the profiles DataFrame containing the profile information.
 
     Returns:
         - None
     """
     currentDirectory = os.path.dirname(os.path.abspath(__file__))
     dataPath = os.path.join(os.path.dirname(currentDirectory), "data")
-    filePath = os.path.join(dataPath, f"{username}.csv")
 
-    existingData = getLoLTimeData(username)
+    if not pd.isnull(userRow.puuid):
+        filePath = os.path.join(dataPath, f"{userRow.puuid}.csv")
+    else:
+        username = userRow.lolUsername + "#" + userRow.lolTag
+        filePath = os.path.join(dataPath, f"{username}.csv")
+
+    existingData = getLoLTimeData(userRow)
     combinedData = pd.concat([existingData, newData], ignore_index=True)
     combinedData.drop_duplicates(subset=["start"], keep="last", inplace=True)
     combinedData.sort_values(by="start", inplace=True)
