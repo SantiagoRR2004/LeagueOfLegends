@@ -8,10 +8,12 @@ if __name__ == "__main__":
     foundNewBattles = False
 
     for row in tqdm.tqdm(
-        profiles.itertuples(index=False),
+        profiles.itertuples(index=True),
         desc="Processing profiles",
         total=len(profiles),
     ):
+
+        src.updateGeneralInformation(profiles, row.Index)
 
         username = row.lolUsername + "#" + row.lolTag
 
