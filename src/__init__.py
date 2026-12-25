@@ -6,5 +6,6 @@ from .files import (
     combineData,
 )
 from .markdownFunctions import markdownTable, loadMarkdownParts
-from .OP_GG import getBattlesFromHTML, getHTML
+from .OP_GG import scrapeBattles
 from .riotAPI import updateGeneralInformation
+from .orchestrator import obtainBattles
