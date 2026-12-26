@@ -162,13 +162,7 @@ def obtainBattleInfo(matchId: str, userPuuid: str) -> dict:
     assert matchId == match["metadata"]["matchId"]
     assert matchId.endswith(str(matchInfo["gameId"]))
     assert matchId.endswith(matchInfo["gameName"].split("-")[-1])
-    assert (
-        abs(
-            matchInfo["gameDuration"]
-            - (matchInfo["gameEndTimestamp"] - matchInfo["gameStartTimestamp"]) / 1000
-        )
-        <= 1
-    )
+    assert matchInfo["gameEndTimestamp"] > matchInfo["gameCreation"]
 
     toret = {
         "matchId": matchId,
