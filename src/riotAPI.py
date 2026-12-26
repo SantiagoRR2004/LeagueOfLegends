@@ -28,16 +28,24 @@ def riotRequest(url: str) -> dict:
     Returns:
         - dict: The JSON response from the Riot API.
     """
-    response = requests.get(
-        url,
-        headers={
-            "Accept": "application/json",
-            "X-Riot-Token": API_KEY,
-        },
-    )
+    headers = {
+        "Accept": "application/json",
+        "X-Riot-Token": API_KEY,
+    }
+    waitTime = 0
+    goodResponse = False
 
-    response.raise_for_status()
-    time.sleep(0.1)
+    while not goodResponse:
+
+        time.sleep(waitTime + 0.1)
+        response = requests.get(url, headers=headers)
+
+        try:
+            response.raise_for_status()
+            goodResponse = True
+        except requests.exceptions.HTTPError as e:
+            waitTime = int(response.headers["Retry-After"])
+
     return response.json()
 
 
