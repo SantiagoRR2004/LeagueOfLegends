@@ -203,8 +203,28 @@ def saveProfileDatabase(profiles: pd.DataFrame) -> None:
     dbPath = os.path.join(os.path.dirname(currentDirectory), "league.db")
     sqlPath = os.path.join(os.path.dirname(currentDirectory), "league.sql")
 
+    # Sort the columns by name
+    profiles = profiles.reindex(sorted(profiles.columns, key=str.lower), axis=1)
+
+    # Sort rows by puuid, then by lolUsername, githubUsername, and githubID
+    # (avoid sorting duplicates when puuid is null)
+    profiles.sort_values(
+        by=["puuid", "lolUsername", "githubUsername", "githubID"], inplace=True
+    )
+
     conn = sqlite3.connect(dbPath)
-    profiles.to_sql("profiles", conn, if_exists="replace", index=False)
+    profiles.to_sql(
+        "profiles",
+        conn,
+        if_exists="replace",
+        index=False,
+        dtype={
+            "githubID": "INTEGER",
+            "lolProfileIconId": "INTEGER",
+            "lolRevisionDate": "INTEGER",
+            "lolLevel": "INTEGER",
+        },
+    )
 
     with open(sqlPath, "w", encoding="utf-8") as f:
         for line in conn.iterdump():
