@@ -236,5 +236,11 @@ def combineData(newData: pd.DataFrame, userRow: pd.Series) -> None:
     existingData = getLoLTimeData(userRow)
     combinedData = pd.concat([existingData, newData], ignore_index=True)
     combinedData.drop_duplicates(subset=["start"], keep="last", inplace=True)
+
+    for col in combinedData.columns:
+        if pd.api.types.is_float_dtype(combinedData[col]):
+            if combinedData[col].dropna().apply(float.is_integer).all():
+                combinedData[col] = combinedData[col].astype("Int64")
+
     combinedData.sort_values(by="start", inplace=True)
     combinedData.to_csv(filePath, index=False)

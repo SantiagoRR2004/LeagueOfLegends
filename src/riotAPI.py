@@ -2,6 +2,7 @@ from dotenv import load_dotenv
 import pandas as pd
 import urllib.parse
 import requests
+import json
 import time
 import src
 import os
@@ -121,3 +122,109 @@ def updateGeneralInformation(profilesDB: pd.DataFrame, rowID: int) -> pd.DataFra
         src.saveProfileDatabase(profilesDB)
 
     return profilesDB
+
+
+def obtainBattleInfo(matchId: str, userPuuid: str) -> dict:
+    """
+    Obtain the battle information for a specific match ID.
+
+    https://developer.riotgames.com/apis#match-v5/GET_getMatch
+
+    Args:
+        - matchId (str): The match ID to obtain information for.
+        - userPuuid (str): The PUUID of the user to obtain information for.
+
+    Returns:
+        - dict: The battle information for the specified match ID.
+    """
+    currentDirectory = os.path.dirname(os.path.abspath(__file__))
+    matchFolder = os.path.join(os.path.dirname(currentDirectory), "matches")
+    matchFile = os.path.join(matchFolder, f"{matchId}.json")
+    os.makedirs(matchFolder, exist_ok=True)
+
+    if os.path.exists(matchFile):
+        with open(matchFile, "r", encoding="utf-8") as f:
+            match = json.load(f)
+
+    else:
+        match = riotRequest(f"{REGIONAL_HOST}/lol/match/v5/matches/{matchId}")
+
+    matchInfo = match["info"]
+    if matchInfo["endOfGameResult"] != "GameComplete":
+        return {}
+
+    # Store all the match information
+    if not os.path.exists(matchFile):
+        with open(matchFile, "w", encoding="utf-8") as f:
+            json.dump(match, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+
+    assert matchId == match["metadata"]["matchId"]
+    assert matchId.endswith(str(matchInfo["gameId"]))
+    assert matchId.endswith(matchInfo["gameName"].split("-")[-1])
+    assert matchInfo["gameEndTimestamp"] > matchInfo["gameCreation"]
+
+    toret = {
+        "matchId": matchId,
+        "start": matchInfo["gameCreation"],
+        "time": matchInfo["gameEndTimestamp"] - matchInfo["gameCreation"],
+        "gameMode": matchInfo["gameMode"],
+        "gameType": matchInfo["gameType"],
+        "mapId": matchInfo["mapId"],
+        "queueId": matchInfo["queueId"],
+    }
+
+    participants = matchInfo["participants"]
+
+    for p in participants:
+        if p["puuid"] == userPuuid:
+            toret["win"] = p["win"]
+
+    return toret
+
+
+def obtainBattlesRiot(userRow: pd.Series) -> int:
+    """
+    Obtains the battles for the given user row.
+
+    Args:
+        - userRow (pd.Series): A row from the profiles DataFrame containing the profile information.
+
+    Returns:
+        - int: The number of new battles found for the given profile.
+    """
+    if API_KEY is None:
+        return 0
+
+    matchIds = []
+    obtained = 100
+
+    while obtained == 100:
+
+        ids = riotRequest(
+            f"{REGIONAL_HOST}/lol/match/v5/matches/by-puuid/{userRow.puuid}/ids"
+            f"?start={len(matchIds)}&count={100}",
+        )
+        matchIds.extend(ids)
+        obtained = len(ids)
+
+    previousBattles = src.getLoLTimeData(userRow)
+
+    # If the column matchId doesn't exist
+    if "matchId" not in previousBattles.columns:
+        search = matchIds
+    else:
+        previousBattleIds = set(previousBattles["matchId"])
+        search = [matchId for matchId in matchIds if matchId not in previousBattleIds]
+
+    battles = []
+
+    for matchId in search:
+        battleInfo = obtainBattleInfo(matchId, userRow.puuid)
+        if battleInfo:
+            battles.append(battleInfo)
+
+    # Store the new battles
+    src.combineData(pd.DataFrame(battles), userRow)
+
+    return len(matchIds)
