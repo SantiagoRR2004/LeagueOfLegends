@@ -124,13 +124,7 @@
           "laneMinionsFirst10Minutes": 74,
           "laningPhaseGoldExpAdvantage": 1,
           "legendaryCount": 1,
-          "legendaryItemUsed": [
-            3071,
-            3181,
-            3053,
-            2501,
-            6665
-          ],
+          "legendaryItemUsed": [3071, 3181, 3053, 2501, 6665],
           "lostAnInhibitor": 0,
           "maxCsAdvantageOnLaneOpponent": 201.00000002980232,
           "maxKillDeficit": 1,
@@ -483,11 +477,7 @@
           "laneMinionsFirst10Minutes": 0,
           "laningPhaseGoldExpAdvantage": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            6610,
-            3071,
-            6333
-          ],
+          "legendaryItemUsed": [6610, 3071, 6333],
           "lostAnInhibitor": 0,
           "maxCsAdvantageOnLaneOpponent": 0,
           "maxKillDeficit": 1,
@@ -839,11 +829,7 @@
           "laneMinionsFirst10Minutes": 72,
           "laningPhaseGoldExpAdvantage": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            6653,
-            3152,
-            3118
-          ],
+          "legendaryItemUsed": [6653, 3152, 3118],
           "lostAnInhibitor": 0,
           "maxCsAdvantageOnLaneOpponent": 6,
           "maxKillDeficit": 1,
@@ -1194,12 +1180,7 @@
           "laneMinionsFirst10Minutes": 63,
           "laningPhaseGoldExpAdvantage": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            6676,
-            3032,
-            3031,
-            2523
-          ],
+          "legendaryItemUsed": [6676, 3032, 3031, 2523],
           "lostAnInhibitor": 0,
           "maxCsAdvantageOnLaneOpponent": 0,
           "maxKillDeficit": 1,
@@ -1551,12 +1532,7 @@
           "laneMinionsFirst10Minutes": 13,
           "laningPhaseGoldExpAdvantage": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            3877,
-            3742,
-            3190,
-            6653
-          ],
+          "legendaryItemUsed": [3877, 3742, 3190, 6653],
           "lostAnInhibitor": 0,
           "maxCsAdvantageOnLaneOpponent": 5,
           "maxKillDeficit": 1,
@@ -1903,10 +1879,7 @@
           "laneMinionsFirst10Minutes": 29,
           "laningPhaseGoldExpAdvantage": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            2503,
-            6653
-          ],
+          "legendaryItemUsed": [2503, 6653],
           "lostAnInhibitor": 0,
           "maxCsAdvantageOnLaneOpponent": 1,
           "maxKillDeficit": 0,
@@ -2253,12 +2226,7 @@
           "laneMinionsFirst10Minutes": 1,
           "laningPhaseGoldExpAdvantage": 1,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            3161,
-            6653,
-            4628,
-            4633
-          ],
+          "legendaryItemUsed": [3161, 6653, 4628, 4633],
           "lostAnInhibitor": 0,
           "maxCsAdvantageOnLaneOpponent": 64.00000008940697,
           "maxKillDeficit": 0,
@@ -2604,12 +2572,7 @@
           "laneMinionsFirst10Minutes": 78,
           "laningPhaseGoldExpAdvantage": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            3100,
-            3146,
-            3089,
-            4645
-          ],
+          "legendaryItemUsed": [3100, 3146, 3089, 4645],
           "lostAnInhibitor": 0,
           "maxCsAdvantageOnLaneOpponent": 83.49999997019768,
           "maxKillDeficit": 0,
@@ -2955,14 +2918,7 @@
           "laneMinionsFirst10Minutes": 89,
           "laningPhaseGoldExpAdvantage": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            3087,
-            3031,
-            2512,
-            3036,
-            3073,
-            3085
-          ],
+          "legendaryItemUsed": [3087, 3031, 2512, 3036, 3073, 3085],
           "lostAnInhibitor": 0,
           "maxCsAdvantageOnLaneOpponent": 151.49999997019768,
           "maxKillDeficit": 0,
@@ -3311,12 +3267,7 @@
           "laneMinionsFirst10Minutes": 9,
           "laningPhaseGoldExpAdvantage": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            6617,
-            3870,
-            4005,
-            3118
-          ],
+          "legendaryItemUsed": [6617, 3870, 4005, 3118],
           "lostAnInhibitor": 0,
           "maxCsAdvantageOnLaneOpponent": 16,
           "maxKillDeficit": 0,

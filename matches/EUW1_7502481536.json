@@ -119,10 +119,7 @@
           "landSkillShotsEarlyGame": 1,
           "laneMinionsFirst10Minutes": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            223084,
-            223068
-          ],
+          "legendaryItemUsed": [223084, 223068],
           "lostAnInhibitor": 0,
           "maxKillDeficit": 0,
           "mejaisFullStackInTime": 0,
@@ -458,10 +455,7 @@
           "landSkillShotsEarlyGame": 3,
           "laneMinionsFirst10Minutes": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            223089,
-            223157
-          ],
+          "legendaryItemUsed": [223089, 223157],
           "lostAnInhibitor": 0,
           "maxKillDeficit": 0,
           "mejaisFullStackInTime": 0,
@@ -797,11 +791,7 @@
           "landSkillShotsEarlyGame": 0,
           "laneMinionsFirst10Minutes": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            223031,
-            226672,
-            226631
-          ],
+          "legendaryItemUsed": [223031, 226672, 226631],
           "lostAnInhibitor": 0,
           "maxKillDeficit": 0,
           "mejaisFullStackInTime": 0,
@@ -1137,12 +1127,7 @@
           "landSkillShotsEarlyGame": 7,
           "laneMinionsFirst10Minutes": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            223004,
-            223042,
-            226694,
-            226676
-          ],
+          "legendaryItemUsed": [223004, 223042, 226694, 226676],
           "lostAnInhibitor": 0,
           "maxKillDeficit": 0,
           "mejaisFullStackInTime": 0,
@@ -1478,11 +1463,7 @@
           "landSkillShotsEarlyGame": 0,
           "laneMinionsFirst10Minutes": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            223046,
-            223039,
-            223143
-          ],
+          "legendaryItemUsed": [223046, 223039, 223143],
           "lostAnInhibitor": 0,
           "maxKillDeficit": 55,
           "mejaisFullStackInTime": 0,
@@ -1818,12 +1799,7 @@
           "landSkillShotsEarlyGame": 4,
           "laneMinionsFirst10Minutes": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            223031,
-            226672,
-            223153,
-            226676
-          ],
+          "legendaryItemUsed": [223031, 226672, 223153, 226676],
           "lostAnInhibitor": 0,
           "maxKillDeficit": 55,
           "mejaisFullStackInTime": 0,
@@ -2161,10 +2137,7 @@
           "landSkillShotsEarlyGame": 0,
           "laneMinionsFirst10Minutes": 0,
           "legendaryCount": 1,
-          "legendaryItemUsed": [
-            223084,
-            223748
-          ],
+          "legendaryItemUsed": [223084, 223748],
           "lostAnInhibitor": 0,
           "maxKillDeficit": 22,
           "mejaisFullStackInTime": 0,
@@ -2500,10 +2473,7 @@
           "landSkillShotsEarlyGame": 3,
           "laneMinionsFirst10Minutes": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            223084,
-            223068
-          ],
+          "legendaryItemUsed": [223084, 223068],
           "lostAnInhibitor": 0,
           "maxKillDeficit": 0,
           "mejaisFullStackInTime": 0,
@@ -2838,13 +2808,7 @@
           "landSkillShotsEarlyGame": 5,
           "laneMinionsFirst10Minutes": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            223084,
-            223068,
-            223068,
-            224633,
-            223039
-          ],
+          "legendaryItemUsed": [223084, 223068, 223068, 224633, 223039],
           "lostAnInhibitor": 0,
           "maxKillDeficit": 0,
           "mejaisFullStackInTime": 0,
@@ -3179,12 +3143,7 @@
           "landSkillShotsEarlyGame": 12,
           "laneMinionsFirst10Minutes": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            224628,
-            223089,
-            224645,
-            223089
-          ],
+          "legendaryItemUsed": [224628, 223089, 224645, 223089],
           "lostAnInhibitor": 0,
           "maxKillDeficit": 0,
           "mejaisFullStackInTime": 0,
@@ -3520,11 +3479,7 @@
           "landSkillShotsEarlyGame": 0,
           "laneMinionsFirst10Minutes": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            226653,
-            223165,
-            223089
-          ],
+          "legendaryItemUsed": [226653, 223165, 223089],
           "lostAnInhibitor": 0,
           "maxKillDeficit": 22,
           "mejaisFullStackInTime": 0,
@@ -4196,9 +4151,7 @@
           "landSkillShotsEarlyGame": 3,
           "laneMinionsFirst10Minutes": 1,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            223031
-          ],
+          "legendaryItemUsed": [223031],
           "lostAnInhibitor": 0,
           "maxKillDeficit": 55,
           "mejaisFullStackInTime": 0,
@@ -4534,9 +4487,7 @@
           "landSkillShotsEarlyGame": 9,
           "laneMinionsFirst10Minutes": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            223068
-          ],
+          "legendaryItemUsed": [223068],
           "lostAnInhibitor": 0,
           "maxKillDeficit": 55,
           "mejaisFullStackInTime": 0,
@@ -4873,9 +4824,7 @@
           "landSkillShotsEarlyGame": 0,
           "laneMinionsFirst10Minutes": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            226665
-          ],
+          "legendaryItemUsed": [226665],
           "lostAnInhibitor": 0,
           "maxKillDeficit": 10,
           "mejaisFullStackInTime": 0,
@@ -5213,10 +5162,7 @@
           "landSkillShotsEarlyGame": 0,
           "laneMinionsFirst10Minutes": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            223031,
-            223036
-          ],
+          "legendaryItemUsed": [223031, 223036],
           "lostAnInhibitor": 0,
           "maxKillDeficit": 10,
           "mejaisFullStackInTime": 0,

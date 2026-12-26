@@ -115,9 +115,7 @@
           "laneMinionsFirst10Minutes": 81,
           "laningPhaseGoldExpAdvantage": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            6697
-          ],
+          "legendaryItemUsed": [6697],
           "lostAnInhibitor": 0,
           "maxCsAdvantageOnLaneOpponent": 42,
           "maxKillDeficit": 0,
@@ -460,10 +458,7 @@
           "laneMinionsFirst10Minutes": 2,
           "laningPhaseGoldExpAdvantage": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            6631,
-            3161
-          ],
+          "legendaryItemUsed": [6631, 3161],
           "lostAnInhibitor": 0,
           "maxCsAdvantageOnLaneOpponent": 26.500000029802322,
           "maxKillDeficit": 0,
@@ -804,13 +799,7 @@
           "laneMinionsFirst10Minutes": 54,
           "laningPhaseGoldExpAdvantage": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            3152,
-            4629,
-            4629,
-            4629,
-            4629
-          ],
+          "legendaryItemUsed": [3152, 4629, 4629, 4629, 4629],
           "lostAnInhibitor": 0,
           "maxCsAdvantageOnLaneOpponent": 2,
           "maxKillDeficit": 0,
@@ -1151,10 +1140,7 @@
           "laneMinionsFirst10Minutes": 65,
           "laningPhaseGoldExpAdvantage": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            6697,
-            6676
-          ],
+          "legendaryItemUsed": [6697, 6676],
           "lostAnInhibitor": 0,
           "maxCsAdvantageOnLaneOpponent": 24,
           "maxKillDeficit": 0,
@@ -1496,10 +1482,7 @@
           "laneMinionsFirst10Minutes": 6,
           "laningPhaseGoldExpAdvantage": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            3876,
-            3152
-          ],
+          "legendaryItemUsed": [3876, 3152],
           "lostAnInhibitor": 0,
           "maxCsAdvantageOnLaneOpponent": 15,
           "maxKillDeficit": 0,
@@ -1842,11 +1825,7 @@
           "laneMinionsFirst10Minutes": 50,
           "laningPhaseGoldExpAdvantage": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            6657,
-            6653,
-            4645
-          ],
+          "legendaryItemUsed": [6657, 6653, 4645],
           "lostAnInhibitor": 0,
           "maxCsAdvantageOnLaneOpponent": 0,
           "maxKillDeficit": 2,
@@ -2192,11 +2171,7 @@
           "laneMinionsFirst10Minutes": 1,
           "laningPhaseGoldExpAdvantage": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            3073,
-            3115,
-            3302
-          ],
+          "legendaryItemUsed": [3073, 3115, 3302],
           "lostAnInhibitor": 0,
           "maxCsAdvantageOnLaneOpponent": 4.000000029802322,
           "maxKillDeficit": 2,
@@ -2539,11 +2514,7 @@
           "laneMinionsFirst10Minutes": 62,
           "laningPhaseGoldExpAdvantage": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            6655,
-            4645,
-            3089
-          ],
+          "legendaryItemUsed": [6655, 4645, 3089],
           "lostAnInhibitor": 0,
           "maxCsAdvantageOnLaneOpponent": 78,
           "maxKillDeficit": 2,
@@ -2886,11 +2857,7 @@
           "laneMinionsFirst10Minutes": 47,
           "laningPhaseGoldExpAdvantage": 0,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            3072,
-            3508,
-            3031
-          ],
+          "legendaryItemUsed": [3072, 3508, 3031],
           "lostAnInhibitor": 0,
           "maxCsAdvantageOnLaneOpponent": 31.200000017881393,
           "maxKillDeficit": 2,
@@ -3238,12 +3205,7 @@
           "laneMinionsFirst10Minutes": 9,
           "laningPhaseGoldExpAdvantage": 1,
           "legendaryCount": 1,
-          "legendaryItemUsed": [
-            3071,
-            3877,
-            3094,
-            6676
-          ],
+          "legendaryItemUsed": [3071, 3877, 3094, 6676],
           "lostAnInhibitor": 0,
           "maxCsAdvantageOnLaneOpponent": 3,
           "maxKillDeficit": 2,
