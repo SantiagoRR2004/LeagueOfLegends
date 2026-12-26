@@ -210,20 +210,21 @@ def obtainBattlesRiot(userRow: pd.Series) -> int:
 
     previousBattles = src.getLoLTimeData(userRow)
 
-    # If the column battleId doesn't exist
-    if "battleId" not in previousBattles.columns:
+    # If the column matchId doesn't exist
+    if "matchId" not in previousBattles.columns:
         search = matchIds
     else:
-        previousBattleIds = set(previousBattles["battleId"])
+        previousBattleIds = set(previousBattles["matchId"])
         search = [matchId for matchId in matchIds if matchId not in previousBattleIds]
 
     battles = []
 
     for matchId in search:
         battleInfo = obtainBattleInfo(matchId, userRow.puuid)
-        battles.append(battleInfo)
+        if battleInfo:
+            battles.append(battleInfo)
 
     # Store the new battles
     src.combineData(pd.DataFrame(battles), userRow)
 
-    return len(search)
+    return len(matchIds)
