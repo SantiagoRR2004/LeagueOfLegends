@@ -7,5 +7,5 @@ from .files import (
 )
 from .markdownFunctions import markdownTable, loadMarkdownParts
 from .OP_GG import scrapeBattles
-from .riotAPI import updateGeneralInformation
+from .riotAPI import updateGeneralInformation, obtainBattlesRiot
 from .orchestrator import obtainBattles
