@@ -2819,9 +2819,7 @@
           "landSkillShotsEarlyGame": 5,
           "laneMinionsFirst10Minutes": 47,
           "legendaryCount": 0,
-          "legendaryItemUsed": [
-            3032
-          ],
+          "legendaryItemUsed": [3032],
           "lostAnInhibitor": 0,
           "maxKillDeficit": 0,
           "mejaisFullStackInTime": 0,
