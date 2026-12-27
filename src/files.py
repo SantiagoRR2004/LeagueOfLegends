@@ -60,13 +60,15 @@ def getLoLTimeData(userRow: pd.Series) -> pd.DataFrame:
     currentDirectory = os.path.dirname(os.path.abspath(__file__))
     dataPath = os.path.join(os.path.dirname(currentDirectory), "data")
 
-    if not pd.isnull(userRow.puuid):
-        filePath = os.path.join(dataPath, f"{userRow.puuid}.csv")
-    else:
-        lolUsername = userRow.lolUsername + "#" + userRow.lolTag
-        filePath = os.path.join(dataPath, f"{lolUsername}.csv")
+    dataFiles = []
 
-    if not os.path.exists(filePath):
+    if not pd.isnull(userRow.puuid):
+        dataFiles.append(os.path.join(dataPath, f"{userRow.puuid}.csv"))
+
+    lolUsername = userRow.lolUsername + "#" + userRow.lolTag
+    dataFiles.append(os.path.join(dataPath, f"{lolUsername}.csv"))
+
+    if all(not os.path.exists(filePath) for filePath in dataFiles):
         # Return an empty DataFrame with the basic columns
         return pd.DataFrame(
             {
@@ -75,7 +77,13 @@ def getLoLTimeData(userRow: pd.Series) -> pd.DataFrame:
             }
         )
 
-    df = pd.read_csv(filePath)
+    dfs = []
+
+    for filePath in dataFiles:
+        if os.path.exists(filePath):
+            dfs.append(pd.read_csv(filePath))
+
+    df = pd.concat(dfs, ignore_index=True)
 
     # Check that it has the expected columns
     expectedColumns = {"start", "time"}
@@ -85,6 +93,16 @@ def getLoLTimeData(userRow: pd.Series) -> pd.DataFrame:
     # Make the correct types
     df["start"] = df["start"].astype(int)
     df["time"] = df["time"].astype(int)
+
+    # Save puuid data to the correct file if it exists
+    if not pd.isnull(userRow.puuid):
+        puuidFilePath = os.path.join(dataPath, f"{userRow.puuid}.csv")
+        df.to_csv(puuidFilePath, index=False)
+
+        # Delete the old file if it exists
+        lolFilePath = os.path.join(dataPath, f"{lolUsername}.csv")
+        if os.path.exists(lolFilePath):
+            os.remove(lolFilePath)
 
     return df
 
