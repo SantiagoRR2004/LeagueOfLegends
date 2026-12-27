@@ -82,7 +82,7 @@ def getDriver() -> Internet.WebDriver:
 def getBattlesFromHTML(soup: BeautifulSoup) -> pd.DataFrame:
     """
     Extracts the battles from the given HTML soup and returns a
-    DataFrame with the start time and duration of each battle.
+    DataFrame with the start time and duration of each battle in milliseconds.
 
     It is only meant to work with the HTML of OP.GG
 
@@ -90,7 +90,7 @@ def getBattlesFromHTML(soup: BeautifulSoup) -> pd.DataFrame:
         - soup (BeautifulSoup): The object containing the HTML of the OP.GG page.
 
     Returns:
-        - pd.DataFrame: A DataFrame with the start time and duration of each battle.
+        - pd.DataFrame: A DataFrame with the start time and duration in milliseconds.
     """
     rows = []
 
@@ -115,13 +115,13 @@ def getBattlesFromHTML(soup: BeautifulSoup) -> pd.DataFrame:
             raise ValueError("Could not find span in duration div")
 
         durationText = span.get_text(strip=True)
-        durationSeconds = 0
+        durationMilliseconds = 0
 
         for part in durationText.split():
             if part.endswith("m"):
-                durationSeconds += int(part[:-1]) * 60
+                durationMilliseconds += int(part[:-1]) * 60000
             elif part.endswith("s"):
-                durationSeconds += int(part[:-1])
+                durationMilliseconds += int(part[:-1]) * 1000
             else:
                 raise ValueError(f"Unknown duration part: {part}")
 
@@ -138,7 +138,7 @@ def getBattlesFromHTML(soup: BeautifulSoup) -> pd.DataFrame:
             .replace(tzinfo=None)
         )
 
-        rows.append({"start": int(dt.timestamp()), "time": durationSeconds})
+        rows.append({"start": int(dt.timestamp() * 1000), "time": durationMilliseconds})
 
     df = pd.DataFrame(rows, columns=["start", "time"])
 
