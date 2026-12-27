@@ -4,6 +4,8 @@ from .files import (
     getProfileDatabase,
     saveProfileDatabase,
     combineData,
+    getProfiles,
+    saveProfiles,
 )
 from .markdownFunctions import markdownTable, loadMarkdownParts
 from .OP_GG import scrapeBattles
