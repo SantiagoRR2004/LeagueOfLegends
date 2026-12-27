@@ -107,11 +107,38 @@ def getLoLTimeData(userRow: pd.Series) -> pd.DataFrame:
     return df
 
 
+def saveProfiles(platform: str, profiles: dict) -> None:
+    """
+    Saves the {platform} profiles to the JSON file.
+
+    It also sorts them in lowercase and saves them back to the file.
+
+    Args:
+        - profiles (dict): The {platform} profiles to save.
+
+    Returns:
+        - None
+    """
+    currentDirectory = os.path.dirname(os.path.abspath(__file__))
+    profilesPath = os.path.join(
+        os.path.dirname(currentDirectory), f"profiles{platform}.json"
+    )
+
+    def naturalKey(s):
+        return int(s) if s.isdigit() else s.lower()
+
+    # Sort them in lowercase
+    profiles = dict(sorted(profiles.items(), key=lambda item: naturalKey(item[0])))
+
+    # Save correctly
+    with open(profilesPath, "w", encoding="utf-8") as f:
+        json.dump(profiles, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+
 def getProfiles(platform: str) -> dict:
     """
     Reads the {platform} profiles from the JSON file.
-
-    It also sorts them in lowercase and saves them back to the file.
 
     Args:
         - None
@@ -127,16 +154,7 @@ def getProfiles(platform: str) -> dict:
     with open(profilesPath, "r") as f:
         profiles = json.load(f)
 
-    def naturalKey(s):
-        return int(s) if s.isdigit() else s.lower()
-
-    # Sort them in lowercase
-    profiles = dict(sorted(profiles.items(), key=lambda item: naturalKey(item[0])))
-
-    # Save correctly
-    with open(profilesPath, "w", encoding="utf-8") as f:
-        json.dump(profiles, f, indent=2, ensure_ascii=False)
-        f.write("\n")
+    saveProfiles(platform, profiles)
 
     return profiles
 
