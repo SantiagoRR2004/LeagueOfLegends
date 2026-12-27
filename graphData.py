@@ -46,6 +46,31 @@ def buildWeeklyTimeData(gamesDf: pd.DataFrame, weeksDf: pd.DataFrame) -> pd.Data
     return weeklyDf
 
 
+def createWeeklyBoundaries(gamesDf: pd.DataFrame) -> pd.DataFrame:
+    """
+    Create Monday-to-Monday boundaries spanning all game finish times.
+
+    Args:
+        - gamesDf (pd.DataFrame): Game rows with end datetime column.
+
+    Returns:
+        - pd.DataFrame: Week boundaries with start and end columns.
+    """
+    firstFinish = gamesDf["end"].min()
+    lastFinish = gamesDf["end"].max()
+
+    firstMonday = firstFinish.normalize() - pd.Timedelta(days=firstFinish.weekday())
+    lastMonday = lastFinish.normalize() - pd.Timedelta(days=lastFinish.weekday())
+
+    weekStarts = pd.date_range(
+        start=firstMonday,
+        periods=((lastMonday - firstMonday).days // 7) + 2,
+        freq="7D",
+    )
+
+    return pd.DataFrame({"start": weekStarts[:-1], "end": weekStarts[1:]})
+
+
 def createUserString(githubID: int, githubUsername: str) -> str:
     """
     Create a Markdown string for a user with their GitHub profile picture and username.
@@ -82,7 +107,7 @@ if __name__ == "__main__":
     profiles = src.getProfileDatabase()
     dataframesGitHubTotal = {}
     dataframesGitHubWeekly = {}
-    weeksDF = src.getWorkWeeks()
+    allGames = []
 
     # Create dataframe for GitHub profiles
     for githubID in profiles["githubID"].unique():
@@ -92,6 +117,9 @@ if __name__ == "__main__":
             dfsLoL.append(src.getLoLTimeData(row))
 
         mergedDf = pd.concat(dfsLoL, ignore_index=True) if dfsLoL else pd.DataFrame()
+        if mergedDf.empty:
+            mergedDf = pd.DataFrame(columns=["start", "time", "end"])
+
         mergedDf["start"] = pd.to_datetime(mergedDf["start"], unit="ms")
 
         # Create the column "end"
@@ -102,7 +130,13 @@ if __name__ == "__main__":
         # Sort the merged dataframe by start time
         mergedDf = mergedDf.sort_values(by="start")
 
+        allGames.append(mergedDf)
         dataframesGitHubTotal[githubID] = mergedDf.copy()
+
+    allGamesDf = pd.concat(allGames, ignore_index=True)
+    weeksDF = createWeeklyBoundaries(allGamesDf)
+
+    for githubID, mergedDf in dataframesGitHubTotal.items():
         dataframesGitHubWeekly[githubID] = buildWeeklyTimeData(mergedDf, weeksDF)
 
     # The total time playing LoL
@@ -172,7 +206,7 @@ if __name__ == "__main__":
     )
     plt.title("Total Time Spent Playing LoL by Week")
     plt.xlabel("Week")
-    plt.gca().xaxis.set_major_formatter(mdates.DateFormatter("%-d %b"))
+    plt.gca().xaxis.set_major_formatter(mdates.DateFormatter("%-d %b\n%Y"))
     plt.ylabel("Time")
     plt.gca().yaxis.set_major_formatter(
         FuncFormatter(lambda value, _: str(timedelta(seconds=int(value))))
@@ -255,7 +289,7 @@ if __name__ == "__main__":
     plt.legend()
     plt.title("Time Spent Playing LoL by Week and Profile")
     plt.xlabel("Week")
-    plt.gca().xaxis.set_major_formatter(mdates.DateFormatter("%-d %b"))
+    plt.gca().xaxis.set_major_formatter(mdates.DateFormatter("%-d %b\n%Y"))
     plt.ylabel("Time")
     plt.gca().yaxis.set_major_formatter(
         FuncFormatter(lambda value, _: str(timedelta(seconds=int(value))))
@@ -282,7 +316,7 @@ if __name__ == "__main__":
         )
         plt.title(f"Time Spent Playing LoL by Week for {githubUsername}")
         plt.xlabel("Week")
-        plt.gca().xaxis.set_major_formatter(mdates.DateFormatter("%-d %b"))
+        plt.gca().xaxis.set_major_formatter(mdates.DateFormatter("%-d %b\n%Y"))
         plt.ylabel("Time")
         plt.gca().yaxis.set_major_formatter(
             FuncFormatter(lambda value, _: str(timedelta(seconds=int(value))))
