@@ -1,5 +1,4 @@
 from .files import (
-    getWorkWeeks,
     getLoLTimeData,
     getProfileDatabase,
     saveProfileDatabase,

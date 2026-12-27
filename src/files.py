@@ -4,48 +4,6 @@ import json
 import os
 
 
-def getWorkWeeks() -> pd.DataFrame:
-    """
-    Reads the work weeks from the CSV file and
-    checks that it has the expected format.
-
-    Args:
-        - None
-
-    Returns:
-        - pd.DataFrame: The work weeks data.
-    """
-    currentDirectory = os.path.dirname(os.path.abspath(__file__))
-    filePath = os.path.join(os.path.dirname(currentDirectory), "weeks.csv")
-
-    df = pd.read_csv(filePath)
-
-    # Check that it has the expected columns
-    expectedColumns = {"start", "end"}
-    if not expectedColumns.issubset(df.columns):
-        raise ValueError(f"Expected columns {expectedColumns} not found in {filePath}")
-
-    # start < end for each row
-    for i in range(len(df)):
-        if df.loc[i, "start"] >= df.loc[i, "end"]:
-            raise ValueError(
-                f"Start time of row {i} is not less than end time in {filePath}"
-            )
-
-    # end == start from next row
-    for i in range(len(df) - 1):
-        if df.loc[i, "end"] != df.loc[i + 1, "start"]:
-            raise ValueError(
-                f"End time of row {i} does not match start time of row {i + 1} in {filePath}"
-            )
-
-    # start and end are Unix timestamps
-    df["start"] = pd.to_datetime(df["start"], unit="s")
-    df["end"] = pd.to_datetime(df["end"], unit="s")
-
-    return df
-
-
 def getLoLTimeData(userRow: pd.Series) -> pd.DataFrame:
     """
     Reads the LoL time data for the given username
