@@ -52,15 +52,22 @@ def getLoLTimeData(userRow: pd.Series) -> pd.DataFrame:
     df["start"] = df["start"].astype(int)
     df["time"] = df["time"].astype(int)
 
-    # Save puuid data to the correct file if it exists
-    if not pd.isnull(userRow.puuid):
+    # Use Int64 type for the columns to allow for NaN values
+    for col in df.columns:
+        if pd.api.types.is_float_dtype(df[col]):
+            if df[col].dropna().apply(float.is_integer).all():
+                df[col] = df[col].astype("Int64")
+
+    # Only one file should exist
+    lolFilePath = os.path.join(dataPath, f"{lolUsername}.csv")
+    if not pd.isnull(userRow.puuid) and os.path.exists(lolFilePath):
+
+        # Save the data to the puuid file
         puuidFilePath = os.path.join(dataPath, f"{userRow.puuid}.csv")
         df.to_csv(puuidFilePath, index=False)
 
-        # Delete the old file if it exists
-        lolFilePath = os.path.join(dataPath, f"{lolUsername}.csv")
-        if os.path.exists(lolFilePath):
-            os.remove(lolFilePath)
+        # Delete the old file
+        os.remove(lolFilePath)
 
     return df
 
