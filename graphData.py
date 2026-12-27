@@ -12,7 +12,7 @@ def buildWeeklyTimeData(gamesDf: pd.DataFrame, weeksDf: pd.DataFrame) -> pd.Data
     Aggregate game time into the week in which each game finishes.
 
     Args:
-        - gamesDf (pd.DataFrame): Game rows with start and time columns.
+        - gamesDf (pd.DataFrame): Game rows with datetime start and millisecond time columns.
         - weeksDf (pd.DataFrame): Week boundaries with start and end columns.
 
     Returns:
@@ -24,8 +24,7 @@ def buildWeeklyTimeData(gamesDf: pd.DataFrame, weeksDf: pd.DataFrame) -> pd.Data
     if gamesDf.empty:
         return pd.DataFrame(columns=["start", "end", "time"])
 
-    gamesDf["start"] = pd.to_datetime(gamesDf["start"])
-    gamesDf["finish"] = gamesDf["start"] + pd.to_timedelta(gamesDf["time"], unit="s")
+    gamesDf["finish"] = gamesDf["start"] + pd.to_timedelta(gamesDf["time"], unit="ms")
 
     # Cut games into weeks based on their finish time
     weekBoundaries = list(weeksDf["start"]) + [weeksDf.iloc[-1]["end"]]
@@ -36,7 +35,7 @@ def buildWeeklyTimeData(gamesDf: pd.DataFrame, weeksDf: pd.DataFrame) -> pd.Data
         labels=False,
     )
 
-    timeByWeek = gamesDf.groupby(weekIndex, dropna=True)["time"].sum()
+    timeByWeek = gamesDf.groupby(weekIndex, dropna=True)["time"].sum() / 1000
 
     # Start from the first week that has games
     firstWeekIndex = int(timeByWeek.index.min())
@@ -90,14 +89,14 @@ if __name__ == "__main__":
         dfsLoL = []
 
         for row in profiles[profiles["githubID"] == githubID].itertuples(index=False):
-            usernameLoL = row.lolUsername + "#" + row.lolTag
-            dfsLoL.append(src.getLoLTimeData(usernameLoL))
+            dfsLoL.append(src.getLoLTimeData(row))
 
         mergedDf = pd.concat(dfsLoL, ignore_index=True) if dfsLoL else pd.DataFrame()
+        mergedDf["start"] = pd.to_datetime(mergedDf["start"], unit="ms")
 
         # Create the column "end"
         mergedDf["end"] = mergedDf["start"] + pd.to_timedelta(
-            mergedDf["time"], unit="s"
+            mergedDf["time"], unit="ms"
         )
 
         # Sort the merged dataframe by start time
