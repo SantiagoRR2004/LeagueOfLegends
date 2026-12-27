@@ -86,9 +86,23 @@ def updateGeneralInformation(profilesDB: pd.DataFrame, rowID: int) -> pd.DataFra
     )
 
     assert row.puuid == account["puuid"]
-    # TODO: The user can change their name/tag, but never the puuid
-    assert row.lolUsername == account["gameName"]
-    assert row.lolTag == account["tagLine"]
+
+    if row.lolUsername != account["gameName"] or row.lolTag != account["tagLine"]:
+        oldUsername = row.lolUsername + "#" + row.lolTag
+
+        row.lolUsername = account["gameName"]
+        row.lolTag = account["tagLine"]
+
+        newUsername = row.lolUsername + "#" + row.lolTag
+
+        # Update profilesLoL.json
+        lolProfiles = src.getProfiles("LoL")
+
+        githubID = lolProfiles[oldUsername]
+        del lolProfiles[oldUsername]
+        lolProfiles[newUsername] = githubID
+
+        src.saveProfiles("LoL", lolProfiles)
 
     assert set(account.keys()) == set(
         ["puuid", "gameName", "tagLine"]
