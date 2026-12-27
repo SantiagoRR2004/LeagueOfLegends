@@ -4,6 +4,50 @@ import json
 import os
 
 
+def deduplicateBattles(data: pd.DataFrame) -> pd.DataFrame:
+    """
+    An important factor seems to be that OP.GG sets the start time
+    to 1-2 hours earlier.
+
+    Counterexample that shouldn't be deduplicated:
+
+    1775416680000,1663000,,,,,,
+    1775424188128,2293244,EUW1_7811486278,CLASSIC,MATCHED_GAME,11,420,False
+    1775426731755,2084447,EUW1_7811553711,CLASSIC,MATCHED_GAME,11,420,True
+    1775429421754,1660922,EUW1_7811604100,CLASSIC,MATCHED_GAME,11,420,False
+
+    Args:
+        - data (pd.DataFrame): The DataFrame containing the battle data.
+
+    Returns:
+        - pd.DataFrame: The deduplicated battle data.
+    """
+    if "matchId" not in data:
+        return data
+
+    twoHours = 2 * 60 * 60 * 1000
+    durationTolerance = 250 * 1000
+
+    noMatchId = data["matchId"].isna()
+    dropIndexes = []
+
+    # Iterate inverse noMatchId
+    for index in noMatchId[noMatchId].index:
+        # Find a next battle with a matchId that is within the tolerance
+        nextBattle = data.loc[
+            (data.index > index)
+            & (~noMatchId)
+            & ((data["start"] - data.loc[index, "start"]).abs() <= twoHours)
+            & ((data.loc[index, "time"] - data["time"]).abs() <= durationTolerance)
+        ]
+
+        if not nextBattle.empty:
+            # Remove the battle with no matchId
+            dropIndexes.append(index)
+
+    return data.drop(index=dropIndexes).reset_index(drop=True)
+
+
 def getLoLTimeData(userRow: pd.Series) -> pd.DataFrame:
     """
     Reads the LoL time data for the given username
@@ -256,7 +300,13 @@ def combineData(newData: pd.DataFrame, userRow: pd.Series) -> None:
 
     existingData = getLoLTimeData(userRow)
     combinedData = pd.concat([existingData, newData], ignore_index=True)
-    combinedData.drop_duplicates(subset=["start"], keep="last", inplace=True)
+
+    combinedData = (
+        combinedData.assign(none_count=combinedData.isna().sum(axis=1))
+        .sort_values("none_count")
+        .drop_duplicates(subset=["start"], keep="first")
+        .drop(columns="none_count")
+    )
 
     for col in combinedData.columns:
         if pd.api.types.is_float_dtype(combinedData[col]):
@@ -264,4 +314,5 @@ def combineData(newData: pd.DataFrame, userRow: pd.Series) -> None:
                 combinedData[col] = combinedData[col].astype("Int64")
 
     combinedData.sort_values(by="start", inplace=True)
+    combinedData = deduplicateBattles(combinedData)
     combinedData.to_csv(filePath, index=False)
