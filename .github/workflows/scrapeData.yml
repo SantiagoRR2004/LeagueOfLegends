@@ -40,6 +40,7 @@ jobs:
           SELENIUM_REMOTE_URL: http://selenium:4444/wd/hub
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
 
       - name: Commit and push changes
         run: |
