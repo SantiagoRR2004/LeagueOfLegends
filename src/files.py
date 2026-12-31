@@ -254,7 +254,11 @@ def saveProfileDatabase(profiles: pd.DataFrame) -> None:
     # Sort rows by puuid, then by lolUsername, githubUsername, and githubID
     # (avoid sorting duplicates when puuid is null)
     profiles.sort_values(
-        by=["puuid", "lolUsername", "githubUsername", "githubID"], inplace=True
+        by=["puuid", "lolUsername", "githubUsername", "githubID"],
+        key=lambda col: (
+            col.str.lower() if pd.api.types.is_string_dtype(col.dtype) else col
+        ),
+        inplace=True,
     )
 
     conn = sqlite3.connect(dbPath)
