@@ -2,12 +2,12 @@ import os
 import subprocess
 
 
-def reportMissingProfile(lolUsername: str, githubUsername: str) -> None:
+def reportMissingProfile(riotID: str, githubUsername: str) -> None:
     """
     Create and assign a GitHub issue when a League profile cannot be found.
 
     Args:
-        - lolUsername (str): The League of Legends username that could not be found.
+        - riotID (str): The Riot ID whose League profile could not be found.
         - githubUsername (str): The GitHub username of the player, used for assigning the issue.
 
     Returns:
@@ -20,10 +20,10 @@ def reportMissingProfile(lolUsername: str, githubUsername: str) -> None:
         print("GITHUB_TOKEN and GITHUB_REPOSITORY are required to create an issue.")
         return
 
-    issueTitle = f"Missing League profile: {lolUsername}"
+    issueTitle = f"Missing League profile: {riotID}"
     issueBody = (
         f"@{githubUsername}, the scraper could not find the League of Legends profile "
-        f"`{lolUsername}` on OP.GG. Please verify the username and tag."
+        f"`{riotID}` on OP.GG. Please verify the username and tag."
     )
     environment = {**os.environ, "GH_TOKEN": token}
 
@@ -47,6 +47,6 @@ def reportMissingProfile(lolUsername: str, githubUsername: str) -> None:
             text=True,
             env=environment,
         )
-        print(f"Created issue for {lolUsername}: {createdIssue.stdout.strip()}")
+        print(f"Created issue for {riotID}: {createdIssue.stdout.strip()}")
     except (OSError, subprocess.CalledProcessError) as error:
-        print(f"Could not create a GitHub issue for {lolUsername}: {error}")
+        print(f"Could not create a GitHub issue for {riotID}: {error}")
