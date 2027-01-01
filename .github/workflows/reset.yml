@@ -27,9 +27,9 @@ jobs:
           git reflog expire --expire=now --all
           git gc --prune=now --aggressive
 
-      - name: Remove weeks.csv history
+      - name: Remove league.sql history
         run: |
-          java -jar bfg.jar --delete-files weeks.csv
+          java -jar bfg.jar --delete-files league.sql
           git reflog expire --expire=now --all
           git gc --prune=now --aggressive
 
