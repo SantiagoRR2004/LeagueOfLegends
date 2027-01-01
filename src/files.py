@@ -67,8 +67,8 @@ def getLoLTimeData(userRow: pd.Series) -> pd.DataFrame:
     if not pd.isnull(userRow.puuid):
         dataFiles.append(os.path.join(dataPath, f"{userRow.puuid}.csv"))
 
-    lolUsername = userRow.lolUsername + "#" + userRow.lolTag
-    dataFiles.append(os.path.join(dataPath, f"{lolUsername}.csv"))
+    riotID = userRow.riotUsername + "#" + userRow.riotTag
+    dataFiles.append(os.path.join(dataPath, f"{riotID}.csv"))
 
     if all(not os.path.exists(filePath) for filePath in dataFiles):
         # Return an empty DataFrame with the basic columns
@@ -103,15 +103,15 @@ def getLoLTimeData(userRow: pd.Series) -> pd.DataFrame:
                 df[col] = df[col].astype("Int64")
 
     # Only one file should exist
-    lolFilePath = os.path.join(dataPath, f"{lolUsername}.csv")
-    if not pd.isnull(userRow.puuid) and os.path.exists(lolFilePath):
+    riotIDFilePath = os.path.join(dataPath, f"{riotID}.csv")
+    if not pd.isnull(userRow.puuid) and os.path.exists(riotIDFilePath):
 
         # Save the data to the puuid file
         puuidFilePath = os.path.join(dataPath, f"{userRow.puuid}.csv")
         df.to_csv(puuidFilePath, index=False)
 
         # Delete the old file
-        os.remove(lolFilePath)
+        os.remove(riotIDFilePath)
 
     return df
 
@@ -211,23 +211,23 @@ def getProfileDatabase() -> pd.DataFrame:
     profilesLoL = getLoLProfiles()
     profilesGitHub = getGitHubProfiles()
 
-    for username, githubID in profilesLoL.items():
-        lolUsername, lolTag = username.split("#")
+    for riotID, githubID in profilesLoL.items():
+        riotUsername, riotTag = riotID.split("#")
         githubUsername = profilesGitHub[str(githubID)]
 
         # Check whether a row with all these values exists
         mask = (
             (profiles["githubID"] == githubID)
-            & (profiles["lolUsername"] == lolUsername)
-            & (profiles["lolTag"] == lolTag)
+            & (profiles["riotUsername"] == riotUsername)
+            & (profiles["riotTag"] == riotTag)
             & (profiles["githubUsername"] == githubUsername)
         )
 
         if not mask.any():
             profiles.loc[len(profiles)] = {
                 "githubID": githubID,
-                "lolUsername": lolUsername,
-                "lolTag": lolTag,
+                "riotUsername": riotUsername,
+                "riotTag": riotTag,
                 "githubUsername": githubUsername,
             }
 
@@ -251,10 +251,10 @@ def saveProfileDatabase(profiles: pd.DataFrame) -> None:
     # Sort the columns by name
     profiles = profiles.reindex(sorted(profiles.columns, key=str.lower), axis=1)
 
-    # Sort rows by puuid, then by lolUsername, githubUsername, and githubID
+    # Sort rows by puuid, then by riotUsername, githubUsername, and githubID
     # (avoid sorting duplicates when puuid is null)
     profiles.sort_values(
-        by=["puuid", "lolUsername", "githubUsername", "githubID"],
+        by=["puuid", "riotUsername", "githubUsername", "githubID"],
         key=lambda col: (
             col.str.lower() if pd.api.types.is_string_dtype(col.dtype) else col
         ),
@@ -299,8 +299,8 @@ def combineData(newData: pd.DataFrame, userRow: pd.Series) -> None:
     if not pd.isnull(userRow.puuid):
         filePath = os.path.join(dataPath, f"{userRow.puuid}.csv")
     else:
-        username = userRow.lolUsername + "#" + userRow.lolTag
-        filePath = os.path.join(dataPath, f"{username}.csv")
+        riotID = userRow.riotUsername + "#" + userRow.riotTag
+        filePath = os.path.join(dataPath, f"{riotID}.csv")
 
     existingData = getLoLTimeData(userRow)
     combinedData = pd.concat([existingData, newData], ignore_index=True)

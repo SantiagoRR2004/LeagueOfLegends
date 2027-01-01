@@ -208,9 +208,9 @@ def scrapeBattles(profileRow: pd.Series) -> int:
     Returns:
         - int: The number of new battles found for the given profile.
     """
-    username = profileRow.lolUsername + "#" + profileRow.lolTag
+    riotID = profileRow.riotUsername + "#" + profileRow.riotTag
 
-    soup = getHTML(username, profileRow.githubUsername)
+    soup = getHTML(riotID, profileRow.githubUsername)
     df = getBattlesFromHTML(soup)
     nBattles = df.shape[0]
 
