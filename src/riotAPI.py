@@ -69,12 +69,12 @@ def updateGeneralInformation(profilesDB: pd.DataFrame, rowID: int) -> pd.DataFra
     if pd.isnull(row.puuid):
         account = riotRequest(
             f"{REGIONAL_HOST}/riot/account/v1/accounts/by-riot-id/"
-            f"{urllib.parse.quote(row.lolUsername)}/{urllib.parse.quote(row.lolTag)}",
+            f"{urllib.parse.quote(row.riotUsername)}/{urllib.parse.quote(row.riotTag)}",
         )
 
         row.puuid = account["puuid"]
-        assert row.lolUsername == account["gameName"]
-        assert row.lolTag == account["tagLine"]
+        assert row.riotUsername == account["gameName"]
+        assert row.riotTag == account["tagLine"]
 
         assert set(account.keys()) == set(
             ["puuid", "gameName", "tagLine"]
@@ -87,20 +87,20 @@ def updateGeneralInformation(profilesDB: pd.DataFrame, rowID: int) -> pd.DataFra
 
     assert row.puuid == account["puuid"]
 
-    if row.lolUsername != account["gameName"] or row.lolTag != account["tagLine"]:
-        oldUsername = row.lolUsername + "#" + row.lolTag
+    if row.riotUsername != account["gameName"] or row.riotTag != account["tagLine"]:
+        oldRiotID = row.riotUsername + "#" + row.riotTag
 
-        row.lolUsername = account["gameName"]
-        row.lolTag = account["tagLine"]
+        row.riotUsername = account["gameName"]
+        row.riotTag = account["tagLine"]
 
-        newUsername = row.lolUsername + "#" + row.lolTag
+        newRiotID = row.riotUsername + "#" + row.riotTag
 
         # Update profilesLoL.json
         lolProfiles = src.getProfiles("LoL")
 
-        githubID = lolProfiles[oldUsername]
-        del lolProfiles[oldUsername]
-        lolProfiles[newUsername] = githubID
+        githubID = lolProfiles[oldRiotID]
+        del lolProfiles[oldRiotID]
+        lolProfiles[newRiotID] = githubID
 
         src.saveProfiles("LoL", lolProfiles)
 
