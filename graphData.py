@@ -3,6 +3,7 @@ from matplotlib import dates as mdates
 from matplotlib import pyplot as plt
 from datetime import timedelta
 import pandas as pd
+import json
 import src
 import os
 
@@ -138,6 +139,37 @@ if __name__ == "__main__":
 
     for githubID, mergedDf in dataframesGitHubTotal.items():
         dataframesGitHubWeekly[githubID] = buildWeeklyTimeData(mergedDf, weeksDF)
+
+    currentTime = pd.Timestamp.now()
+    oneWeekAgo = currentTime - pd.Timedelta(days=7)
+    timeSpentLastWeek = {}
+
+    for githubID, mergedDf in dataframesGitHubTotal.items():
+        recentGames = mergedDf.loc[
+            (mergedDf["start"] >= oneWeekAgo) & (mergedDf["start"] <= currentTime)
+        ]
+        timeSpentLastWeek[githubID] = int(recentGames["time"].sum() / 1000)
+
+    timeSpentByUsername = {
+        profiles[profiles["githubID"] == githubID].iloc[0]["githubUsername"]: time
+        for githubID, time in timeSpentLastWeek.items()
+    }
+
+    timeSpentByUsername = dict(
+        sorted(
+            timeSpentByUsername.items(),
+            key=lambda item: (-item[1], item[0]),
+            reverse=False,
+        )
+    )
+    timeSpentByUsername = {
+        k: str(timedelta(seconds=v)) for k, v in timeSpentByUsername.items()
+    }
+    with open(
+        os.path.join(graphsPath, "LOLTimeSpent.json"), "w", encoding="utf-8"
+    ) as f:
+        json.dump(timeSpentByUsername, f, indent=2, ensure_ascii=False)
+        f.write("\n")
 
     # The total time playing LoL
     mainMarkdown.append(premade["totalTime"])
